@@ -978,7 +978,7 @@
       <div class="modal-body">
         <div class="admin-stats">
           <div class="stat-box">
-            <strong id="totalBallotsCount">0 / 15</strong>
+            <strong id="totalBallotsCount">0 / 17</strong>
             <span>Votos Recibidos</span>
           </div>
           <div class="stat-box">
@@ -1048,6 +1048,8 @@
       "Carlos viejo", "Jorge", "Francisco", "Yuliana", "Yoel"
     ];
 
+    const VOTERS = [...NOMINEES, "Laila", "Johanna"];
+
     let currentSelections = {};
     let lastSubmittedBallot = null;
 
@@ -1068,7 +1070,7 @@
 
     function initVoterDropdown() {
       const select = document.getElementById("voterName");
-      NOMINEES.forEach(name => {
+      VOTERS.forEach(name => {
         const opt = document.createElement("option");
         opt.value = name;
         opt.textContent = name;
@@ -1304,9 +1306,9 @@
         pinModal.classList.remove("open");
         adminModal.classList.add("open");
         const ballots = data.voters;
-        document.getElementById("totalBallotsCount").textContent = ballots.length + " / " + NOMINEES.length;
+        document.getElementById("totalBallotsCount").textContent = ballots.length + " / " + VOTERS.length;
         const votedNames = new Set(ballots);
-        participationDiv.innerHTML = NOMINEES.map(name => {
+        participationDiv.innerHTML = VOTERS.map(name => {
           const hasVoted = votedNames.has(name);
           return `<span class="voter-tag ${hasVoted ? "voted" : "pending"}">${hasVoted ? "✓ " : ""}${name}</span>`;
         }).join("");
